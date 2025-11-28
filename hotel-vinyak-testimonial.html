@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testimonial Carousel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: poppins;
+            background: black;
+        }
+
+        .testimonial-section {
+            position: relative;
+            width: 100%;
+            height: 50vh;
+            background: url('/mnt/data/301b7e5a-10df-40c0-9423-2790994d1236.png');
+            background-size: cover;
+            background-position: left;
+            display: flex;
+            align-items: left;
+            justify-content: left;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 75%;
+            max-width: 700px;
+            color: #fff;
+        }
+
+        .section-title {
+            font-size: 40px;
+            letter-spacing: 2px;
+            text-align: left;
+            margin-bottom: 40px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .card {
+            width: 100%;
+            padding: 40px;
+            backdrop-filter: blur(4px);
+            position: relative;
+        }
+
+        @media screen and (max-width:1024px) {
+            .content-wrapper {
+
+                width: 85%;
+
+            }
+
+            .dots {
+                left: 50%;
+            }
+        }
+
+        @media screen and (max-width:767px) and (min-width:651px) {
+
+
+            .dot {
+                width: 35px !important;
+            }
+
+            .dots {
+                left: 0 !important;
+            }
+
+            .review-text {
+                max-width: 420px !important;
+            }
+
+            .stars {
+                top: 230px !important;
+                font-size: 22px !important;
+
+            }
+
+            .reviewer {
+
+                top: 260px !important;
+                font-size: 16px !important;
+            }
+
+            .timeago {
+
+
+                top: 280px !important;
+                font-size: 16px !important;
+
+            }
+        }
+
+        @media screen and (max-width:650px) and (min-width:521px) {
+            .card {
+                padding: 25px 15px !important;
+            }
+
+            .testimonial-section {
+                height: 38vh;
+            }
+
+            .dot {
+                width: 30px !important;
+            }
+
+            .dots {
+                left: 0 !important;
+            }
+
+
+            .review-text {
+
+                top: 50px !important;
+                left: 60px !important;
+                line-height: 1.2rem !important;
+                max-width: 320px !important;
+                font-size: 16px !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 6;
+                /* number of lines to show */
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .stars {
+                top: 168px !important;
+                left: 60px !important;
+                font-size: 18px !important;
+                margin-bottom: 10px;
+            }
+
+            .reviewer {
+                top: 185px !important;
+                left: 60px !important;
+                margin-top: 5px;
+                font-weight: bold;
+                font-size: 12px !important;
+            }
+
+            .timeago {
+
+                top: 200px !important;
+                left: 60px !important;
+                opacity: 0.8;
+                font-size: 12px !important;
+                margin-top: 4px;
+            }
+
+
+
+
+        }
+
+        @media screen and (max-width:520px) and (min-width:411px) {
+            .card {
+                padding: 20px 10px !important;
+            }
+
+            .testimonial-section {
+                height: 30vh;
+            }
+
+            .dot {
+                width: 25px !important;
+            }
+
+            .dots {
+                left: 0 !important;
+            }
+
+
+            .review-text {
+
+                top: 35px !important;
+                left: 35px !important;
+                line-height: 1.2rem !important;
+                max-width: 280px !important;
+                font-size: 14px !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 4;
+                /* number of lines to show */
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .stars {
+                top: 120px !important;
+                left: 35px !important;
+                color: #f9c74f;
+                font-size: 16px !important;
+                margin-bottom: 10px;
+            }
+
+            .reviewer {
+                top: 135px !important;
+                left: 35px !important;
+                margin-top: 5px;
+                font-weight: bold;
+                font-size: 12px !important;
+            }
+
+            .timeago {
+
+                top: 150px !important;
+                left: 35px !important;
+                opacity: 0.8;
+                font-size: 12px !important;
+                margin-top: 4px;
+            }
+
+
+
+        }
+
+        @media screen and (max-width:410px) {
+            .card {
+                padding: 20px 10px;
+            }
+
+            .testimonial-section {
+                height: 25vh;
+            }
+
+            .dot {
+                width: 20px !important;
+            }
+
+            .dots {
+                left: 0 !important;
+            }
+
+            .review-text {
+
+                top: 35px !important;
+                left: 35px !important;
+                font-size: 13px !important;
+                line-height: 1rem !important;
+
+                max-width: 220px !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 4;
+                /* number of lines to show */
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .stars {
+                top: 103px !important;
+                left: 35px !important;
+                color: #f9c74f;
+                font-size: 12px !important;
+                margin-bottom: 10px;
+            }
+
+            .reviewer {
+                top: 115px !important;
+                left: 35px !important;
+                margin-top: 5px;
+                font-weight: bold;
+                font-size: 12px !important;
+            }
+
+            .timeago {
+
+                top: 130px !important;
+                left: 35px !important;
+                opacity: 0.8;
+                font-size: 12px !important;
+                margin-top: 4px;
+            }
+
+
+        }
+
+        .card svg {
+            position: absolute;
+        }
+
+
+
+
+        .review-text {
+            position: absolute;
+            top: 80px;
+            left: 100px;
+            font-size: 16px;
+            line-height: 1.5rem;
+            margin-bottom: 20px;
+            max-width: 530px;
+            display: -webkit-box;
+            -webkit-line-clamp: 7;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stars,
+        .reviewer,
+        .timelogo {
+            position: absolute;
+        }
+
+
+        .stars {
+            top: 250px;
+            left: 100px;
+            color: #f9c74f;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .reviewer {
+            top: 290px;
+            left: 100px;
+            margin-top: 5px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .timeago {
+            position: absolute;
+            top: 320px;
+            left: 100px;
+            opacity: 0.8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Navigation Arrows */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .arrow:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .left-arrow {
+            left: -70px;
+        }
+
+        .right-arrow {
+            right: -70px;
+        }
+
+        /* Slider Dots */
+        .dots {
+            position: absolute;
+            right: 0;
+            bottom: -30px;
+            text-align: center;
+            margin-top: 25px;
+
+        }
+
+        .dot {
+            display: inline-block;
+            width: 40px;
+            height: 4px;
+            background: #666;
+            border-radius: 5px;
+            margin: 0 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: center;
+            align-items: center;
+            justify-content: center;
+
+
+
+        }
+
+        .dot.active {
+            background: #d9a86c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="testimonial-section">
+        <div class="overlay"></div>
+
+        <div class="content-wrapper">
+
+
+
+            <!-- Testimonial Card -->
+            <div class="card" id="testimonialCard">
+                <svg max-width="837" max-height="398" viewBox="0 0 837 398" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <mask id="mask0_434_1057" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="336"
+                        width="73" height="62">
+                        <rect y="336.75" width="72.6412" height="61" fill="url(#pattern0_434_1057)" />
+                    </mask>
+                    <g mask="url(#mask0_434_1057)">
+                        <rect y="336.75" width="73.2" height="73.2" fill="#DFA974" />
+                    </g>
+                    <mask id="mask1_434_1057" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="675" y="21"
+                        width="73" height="62">
+                        <rect width="72.6412" height="61" transform="matrix(-1 0 0 1 747.641 21.75)"
+                            fill="url(#pattern1_434_1057)" />
+                    </mask>
+                    <g mask="url(#mask1_434_1057)">
+                        <rect width="73.2" height="73.2" transform="matrix(-1 0 0 1 747.641 21.75)" fill="#DFA974" />
+                    </g>
+                    <path d="M110 390.75H694.181C706.989 387.744 730.824 372.953 723.696 337.84V102.75" stroke="white"
+                        stroke-width="1.5" />
+                    <path
+                        d="M837 1.63409H65.0489C50.9359 -1.69383 22.6113 2.57375 22.2175 46.2675C21.8236 89.9612 22.0534 252.795 22.2175 328.75"
+                        stroke="white" stroke-width="1.5" />
+                    <defs>
+                        <pattern id="pattern0_434_1057" patternContentUnits="objectBoundingBox" width="1" height="1">
+                            <use xlink:href="#image0_434_1057" transform="scale(0.00641026 0.00763359)" />
+                        </pattern>
+                        <pattern id="pattern1_434_1057" patternContentUnits="objectBoundingBox" width="1" height="1">
+                            <use xlink:href="#image0_434_1057" transform="scale(0.00641026 0.00763359)" />
+                        </pattern>
+                        <image id="image0_434_1057" width="307" height="164" preserveAspectRatio="none"
+                            xlink:href="data:image/png;base64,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" />
+                    </defs>
+
+
+                </svg>
+                <div class="review-text" id="reviewText">Staying at Hotel Vinayak was a completely delightful
+                    experience, from start to end! What really set the experience apart were the top-notch services,
+                    genuine warmth, and surprisingly budget-friendly rates. Highly recommended.
+                </div>
+
+                <div class="stars" id="stars">★★★★★</div>
+
+                <div class="reviewer" id="reviewer">UJAWAL SHAW</div>
+                <div class="timeago" id="timeAgo">6 Month Ago</div>
+
+
+
+            </div>
+
+            <!-- Arrows -->
+            <!--<div class="arrow left-arrow" onclick="prevSlide()">&#10094;</div>-->
+            <!--<div class="arrow right-arrow" onclick="nextSlide()">&#10095;</div>-->
+
+            <!-- Dots -->
+            <div class="dots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const data = [
+
+            {
+                text: "Our stay at Hotel Vinayak was exceptional! Every staff member was highly courteous yet friendly. They truly went out of their way to ensure that my family and I had an amazing stay. The location is ideal—just a few minutes from the main railway station, bus stop, and other major spots. The hotel also offered us car rental services, which meant we could reach wherever we needed to go on time—without the hassle of booking a cab. A wonderful experience overall!",
+                stars: "★★★★☆",
+                name: "SATYAM TIWARI",
+                time: "1 Month Ago"
+            },
+            {
+                text: "Staying at Hotel Vinayak was a completely delightful experience, from start to end! What really set the experience apart were the top-notch services, genuine warmth, and surprisingly budget-friendly rates. Highly recommended. ",
+                stars: "★★★★★",
+                name: "UJAWAL SHAW",
+                time: "6 Month Ago"
+            },
+            {
+                text: "Our stay at Hotel Vinayak was exceptional! Every staff member was highly courteous yet friendly. They truly went out of their way to ensure that my family and I had an amazing stay. The location is ideal—just a few minutes from the main railway station, bus stop, and other major spots. The hotel also offered us car rental services, which meant we could reach wherever we needed to go on time—without the hassle of booking a cab. A wonderful experience overall!",
+                stars: "★★★★☆",
+                name: "SATYAM TIWARI",
+                time: "1 Month Ago"
+            },
+        ];
+
+        let index = 0;
+
+        function updateContent() {
+            document.getElementById("reviewText").innerText = data[index].text;
+            document.getElementById("stars").innerText = data[index].stars;
+            document.getElementById("reviewer").innerText = data[index].name;
+            document.getElementById("timeAgo").innerText = data[index].time;
+
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach(d => d.classList.remove("active"));
+            dots[index].classList.add("active");
+        }
+
+        function nextSlide() {
+            index = (index + 1) % data.length;
+            updateContent();
+        }
+
+        function prevSlide() {
+            index = (index - 1 + data.length) % data.length;
+            updateContent();
+        }
+
+        function goToSlide(n) {
+            index = n;
+            updateContent();
+        }
+    </script>
+
+</body>
+
+</html>
